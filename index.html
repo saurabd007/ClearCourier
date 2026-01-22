@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ClearCourier - Compare courier rates instantly. Simple, transparent shipping rates for small businesses in Assam & Northeast India.">
+    <title>ClearCourier - Simple, Transparent Shipping Rates for Small Businesses</title>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CSS RESET & BASE STYLES
+        ========================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary-blue: #2563EB;
+            --primary-blue-dark: #1D4ED8;
+            --primary-blue-light: #3B82F6;
+            
+            /* Neutral Colors */
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            /* Accent Colors */
+            --green-500: #22C55E;
+            --green-100: #DCFCE7;
+            --orange-500: #F97316;
+            --orange-100: #FFEDD5;
+            
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 200ms ease;
+            --transition-slow: 300ms ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           UTILITY CLASSES
+        ========================================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gray-900);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--gray-500);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-2xl);
+        }
+
+        /* ==========================================
+           BUTTONS
+        ========================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: 0.875rem 1.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+            box-shadow: var(--shadow-md), 0 0 0 0 rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-50);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe57;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           HEADER / NAVIGATION
+        ========================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-100);
+            transition: all var(--transition-base);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md) var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: var(--spacing-xl);
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .header-cta {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            .header-cta {
+                display: block;
+            }
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 50%, rgba(37, 99, 235, 0.05) 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-2xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--primary-blue);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+            color: var(--white);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: var(--radius-2xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1.2;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--gray-500);
+            max-width: 500px;
+            margin: 0 auto var(--spacing-xl);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr 1fr;
+                text-align: left;
+            }
+            .hero-content {
+                text-align: left;
+            }
+            .hero-subtitle {
+                margin: 0 0 var(--spacing-xl);
+            }
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        /* ==========================================
+           RATE COMPARISON FORM
+        ========================================== */
+        .rate-form-card {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--gray-100);
+        }
+
+        .rate-form-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        @media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .form-input, .form-select {
+            padding: 0.875rem 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--gray-900);
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25rem;
+            padding-right: 2.5rem;
+        }
+
+        .btn-compare {
+            margin-top: var(--spacing-md);
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+        }
+
+        /* ==========================================
+           COMPARISON RESULTS
+        ========================================== */
+        .results-section {
+            background: var(--gray-50);
+        }
+
+        #results-container {
+            display: none;
+        }
+
+        #results-container.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-header {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .results-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+            }
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .results-meta {
+            color: var(--gray-500);
+            font-size: 0.875rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        @media (min-width: 768px) {
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .results-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .courier-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--gray-100);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .courier-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .courier-card.cheapest {
+            border-color: var(--green-500);
+        }
+
+        .courier-card.cheapest::before {
+            content: '✓ Best Price';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--green-500);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 0 var(--radius-lg) 0 var(--radius-md);
+        }
+
+        .courier-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .courier-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .courier-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .courier-detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .detail-value.price {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+        }
+
+        .courier-card.cheapest .detail-value.price {
+            color: var(--green-500);
+        }
+
+        .reliability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .reliability-high {
+            background: var(--green-100);
+            color: var(--green-500);
+        }
+
+        .reliability-medium {
+            background: var(--orange-100);
+            color: var(--orange-500);
+        }
+
+        .cod-badge {
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cod-yes {
+            background: var(--green-100);
+            color: var(--green-500);
+        }
+
+        .cod-no {
+            background: var(--gray-100);
+            color: var(--gray-500);
+        }
+
+        /* ==========================================
+           WHY CLEARCOURIER SECTION
+        ========================================== */
+        .features-section {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        @media (min-width: 640px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .feature-card {
+            background: var(--gray-50);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: all var(--transition-base);
+            border: 1px solid var(--gray-100);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            background: var(--white);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto var(--spacing-lg);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .feature-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .feature-description {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           HOW IT WORKS SECTION
+        ========================================== */
+        .how-it-works-section {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, var(--gray-50) 100%);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .steps-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .steps-container::before {
+                content: '';
+                position: absolute;
+                top: 40px;
+                left: 15%;
+                right: 15%;
+                height: 3px;
+                background: linear-gradient(90deg, var(--primary-blue), var(--primary-blue-light));
+                border-radius: 2px;
+                z-index: 0;
+            }
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--white);
+            border: 3px solid var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .step-description {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================
+           WHO IT'S FOR SECTION
+        ========================================== */
+        .audience-section {
+            background: var(--white);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        @media (min-width: 640px) {
+            .audience-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .audience-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .audience-card {
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            text-align: center;
+            border: 1px solid var(--gray-200);
+            transition: all var(--transition-base);
+        }
+
+        .audience-card:hover {
+            border-color: var(--primary-blue);
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .audience-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .audience-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        /* ==========================================
+           CTA SECTION
+        ========================================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta-subtitle {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto var(--spacing-xl);
+        }
+
+        .cta-button {
+            background: var(--white);
+            color: var(--primary-blue);
+            font-size: 1.125rem;
+            padding: 1rem 2.5rem;
+        }
+
+        .cta-button:hover {
+            background: var(--gray-100);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+        .footer {
+            background: var(--gray-900);
+            color: var(--gray-300);
+            padding: var(--spacing-3xl) 0 var(--spacing-xl);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        @media (min-width: 768px) {
+            .footer-container {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-brand .logo-icon {
+            background: var(--primary-blue);
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom {
+            margin-top: var(--spacing-2xl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--gray-800);
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        /* ==========================================
+           ANIMATIONS
+        ========================================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         HEADER / NAVIGATION
+    ========================================== -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">CC</span>
+                ClearCourier
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#compare">Compare Rates</a></li>
+                    <li><a href="#features">Why Us</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#audience">Who It's For</a></li>
+                </ul>
+            </nav>
+            <a href="#compare" class="btn btn-primary header-cta">Compare Rates</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+    ========================================== -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">
+                    🚀 Trusted by 500+ Small Businesses
+                </span>
+                <h1 class="hero-title">
+                    Simple, <span>Transparent</span> Shipping Rates for Small Businesses
+                </h1>
+                <p class="hero-subtitle">
+                    Compare courier rates instantly. Built for Assam & Northeast India. Save up to 40% on every shipment.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#compare" class="btn btn-primary">
+                        📦 Compare Rates
+                    </a>
+                    <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-whatsapp" target="_blank">
+                        💬 Talk to Us on WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Rate Comparison Form -->
+            <div class="rate-form-card animate-float" id="compare">
+                <h3 class="rate-form-title">Get Instant Rate Comparison</h3>
+                <form id="rate-form" class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="pickup-pincode">Pickup Pincode</label>
+                        <input type="text" id="pickup-pincode" class="form-input" placeholder="e.g., 781001" maxlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="delivery-pincode">Delivery Pincode</label>
+                        <input type="text" id="delivery-pincode" class="form-input" placeholder="e.g., 110001" maxlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" class="form-input" placeholder="e.g., 0.5" min="0.1" max="50" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="payment-type">Payment Type</label>
+                        <select id="payment-type" class="form-select" required>
+                            <option value="">Select payment type</option>
+                            <option value="prepaid">Prepaid</option>
+                            <option value="cod">Cash on Delivery (COD)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-primary btn-compare">
+                            Compare Now →
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         COMPARISON RESULTS SECTION
+    ========================================== -->
+    <section class="section results-section" id="results">
+        <div class="container" id="results-container">
+            <div class="results-header">
+                <div>
+                    <h2 class="results-title">Compare Courier Options</h2>
+                    <p class="results-meta" id="results-meta">Showing rates for your shipment</p>
+                </div>
+            </div>
+            <div class="results-grid" id="results-grid">
+                <!-- Results will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         WHY CLEARCOURIER SECTION
+    ========================================== -->
+    <section class="section features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose ClearCourier?</h2>
+            <p class="section-subtitle">We're not just another shipping tool. We're built specifically for the unique needs of Northeast India businesses.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">True Cost Comparison</h3>
+                    <p class="feature-description">No hidden fees. See the real shipping cost including all charges upfront before you book.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🗺️</div>
+                    <h3 class="feature-title">Built for Northeast India</h3>
+                    <p class="feature-description">Optimized for Assam & NE region. We understand local logistics challenges and remote area delivery.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🏪</div>
+                    <h3 class="feature-title">Small Seller Friendly</h3>
+                    <p class="feature-description">No minimum orders. No volume commitments. Perfect for D2C brands and small businesses.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Fast & Simple</h3>
+                    <p class="feature-description">Compare rates in seconds. No signup required. Get started immediately and save time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         HOW IT WORKS SECTION
+    ========================================== -->
+    <section class="section how-it-works-section" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Get the best shipping rates in just 3 simple steps</p>
+            
+            <div class="steps-container">
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Enter Shipment Details</h3>
+                    <p class="step-description">Add pickup & delivery pincodes, weight, and payment type. Takes less than 30 seconds.</p>
+                </div>
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Compare Courier Options</h3>
+                    <p class="step-description">Instantly see prices, delivery times, and reliability ratings from multiple couriers.</p>
+                </div>
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Choose Best Rate</h3>
+                    <p class="step-description">Pick the option that fits your budget and timeline. Save up to 40% on shipping costs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         WHO IT'S FOR SECTION
+    ========================================== -->
+    <section class="section audience-section" id="audience">
+        <div class="container">
+            <h2 class="section-title">Who It's For</h2>
+            <p class="section-subtitle">ClearCourier is built for businesses of all sizes across Northeast India</p>
+            
+            <div class="audience-grid">
+                <div class="audience-card animate-on-scroll">
+                    <div class="audience-icon">🛍️</div>
+                    <h3 class="audience-title">D2C Brands</h3>
+                </div>
+                <div class="audience-card animate-on-scroll">
+                    <div class="audience-icon">📱</div>
+                    <h3 class="audience-title">Facebook & WhatsApp Sellers</h3>
+                </div>
+                <div class="audience-card animate-on-scroll">
+                    <div class="audience-icon">📦</div>
+                    <h3 class="audience-title">Amazon & Flipkart Sellers</h3>
+                </div>
+                <div class="audience-card animate-on-scroll">
+                    <div class="audience-icon">🏭</div>
+                    <h3 class="audience-title">Local Manufacturers & Wholesalers</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CTA SECTION
+    ========================================== -->
+    <section class="section cta-section">
+        <div class="container cta-content">
+            <h2 class="cta-title">Stop Overpaying for Shipping</h2>
+            <p class="cta-subtitle">Join 500+ small businesses in Northeast India who are saving money on every shipment.</p>
+            <a href="#compare" class="btn cta-button">Get Started Free →</a>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">CC</span>
+                        ClearCourier
+                    </a>
+                    <p class="footer-description">
+                        Simple, transparent shipping rate comparison for small businesses. Built with ❤️ for Assam & Northeast India.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#compare">Compare Rates</a></li>
+                        <li><a href="#features">Why ClearCourier</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#audience">Who It's For</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Contact</h4>
+                    <div class="footer-contact-item">
+                        📧 hello@clearcourier.in
+                    </div>
+                    <div class="footer-contact-item">
+                        📍 Guwahati, Assam, Northeast India
+                    </div>
+                    <div class="footer-contact-item">
+                        💬 <a href="https://wa.me/91XXXXXXXXXX" style="color: inherit;">WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 ClearCourier. All rights reserved. Made for small businesses in India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+    <script>
+        /**
+         * ClearCourier - Rate Comparison Landing Page
+         * Vanilla JavaScript for form handling and UI interactions
+         */
+
+        // ==========================================
+        // MOCK COURIER DATA
+        // ==========================================
+        
+        /**
+         * Sample courier data for mock comparison
+         * In a real application, this would come from an API
+         */
+        const COURIER_DATA = [
+            {
+                name: "BlueDart Express",
+                baseRate: 45,
+                weightRate: 35,
+                codCharge: 35,
+                eta: "2-3 days",
+                reliability: "high",
+                codAvailable: true
+            },
+            {
+                name: "Delhivery",
+                baseRate: 38,
+                weightRate: 30,
+                codCharge: 40,
+                eta: "3-4 days",
+                reliability: "high",
+                codAvailable: true
+            },
+            {
+                name: "DTDC",
+                baseRate: 42,
+                weightRate: 28,
+                codCharge: 30,
+                eta: "4-5 days",
+                reliability: "medium",
+                codAvailable: true
+            },
+            {
+                name: "Ecom Express",
+                baseRate: 35,
+                weightRate: 25,
+                codCharge: 25,
+                eta: "3-5 days",
+                reliability: "high",
+                codAvailable: true
+            }
+        ];
+
+        // ==========================================
+        // DOM ELEMENTS
+        // ==========================================
+        
+        const rateForm = document.getElementById('rate-form');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsGrid = document.getElementById('results-grid');
+        const resultsMeta = document.getElementById('results-meta');
+
+        // ==========================================
+        // UTILITY FUNCTIONS
+        // ==========================================
+        
+        /**
+         * Calculate shipping cost based on weight and payment type
+         * @param {Object} courier - Courier data object
+         * @param {number} weight - Package weight in kg
+         * @param {string} paymentType - 'prepaid' or 'cod'
+         * @returns {number} - Total estimated cost
+         */
+        function calculateCost(courier, weight, paymentType) {
+            let cost = courier.baseRate + (courier.weightRate * Math.ceil(weight));
+            
+            // Add COD charge if applicable
+            if (paymentType === 'cod' && courier.codAvailable) {
+                cost += courier.codCharge;
+            }
+            
+            // Add some variance for realistic pricing
+            const variance = Math.floor(Math.random() * 15) - 5;
+            cost += variance;
+            
+            return Math.max(cost, courier.baseRate);
+        }
+
+        /**
+         * Format currency in Indian Rupees
+         * @param {number} amount - Amount in rupees
+         * @returns {string} - Formatted currency string
+         */
+        function formatCurrency(amount) {
+            return '₹' + amount.toFixed(0);
+        }
+
+        /**
+         * Validate pincode format (Indian 6-digit pincode)
+         * @param {string} pincode - Pincode to validate
+         * @returns {boolean} - Is valid pincode
+         */
+        function isValidPincode(pincode) {
+            return /^[1-9][0-9]{5}$/.test(pincode);
+        }
+
+        // ==========================================
+        // RENDER FUNCTIONS
+        // ==========================================
+        
+        /**
+         * Create a courier result card HTML
+         * @param {Object} courier - Courier data with calculated cost
+         * @param {boolean} isCheapest - Whether this is the cheapest option
+         * @param {string} paymentType - Payment type for COD display
+         * @returns {string} - HTML string for the card
+         */
+        function createCourierCard(courier, isCheapest, paymentType) {
+            const reliabilityClass = courier.reliability === 'high' ? 'reliability-high' : 'reliability-medium';
+            const reliabilityText = courier.reliability === 'high' ? '★ Excellent' : '★ Good';
+            const codClass = courier.codAvailable ? 'cod-yes' : 'cod-no';
+            const codText = courier.codAvailable ? 'Available' : 'Not Available';
+            
+            return `
+                <div class="courier-card ${isCheapest ? 'cheapest' : ''}">
+                    <h3 class="courier-name">${courier.name}</h3>
+                    <div class="courier-details">
+                        <div class="courier-detail">
+                            <span class="detail-label">Estimated Cost</span>
+                            <span class="detail-value price">${formatCurrency(courier.calculatedCost)}</span>
+                        </div>
+                        <div class="courier-detail">
+                            <span class="detail-label">Delivery Time</span>
+                            <span class="detail-value">${courier.eta}</span>
+                        </div>
+                        <div class="courier-detail">
+                            <span class="detail-label">COD</span>
+                            <span class="cod-badge ${codClass}">${codText}</span>
+                        </div>
+                        <div class="courier-detail">
+                            <span class="detail-label">Reliability</span>
+                            <span class="reliability-badge ${reliabilityClass}">${reliabilityText}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Render comparison results
+         * @param {Object} formData - Form data with pincodes, weight, paymentType
+         */
+        function renderResults(formData) {
+            // Calculate costs for each courier
+            const results = COURIER_DATA.map(courier => ({
+                ...courier,
+                calculatedCost: calculateCost(courier, formData.weight, formData.paymentType)
+            }));
+            
+            // Sort by cost (cheapest first)
+            results.sort((a, b) => a.calculatedCost - b.calculatedCost);
+            
+            // Find cheapest cost
+            const cheapestCost = results[0].calculatedCost;
+            
+            // Update meta information
+            resultsMeta.textContent = `Showing rates from ${formData.pickupPincode} to ${formData.deliveryPincode} • ${formData.weight} kg • ${formData.paymentType === 'cod' ? 'COD' : 'Prepaid'}`;
+            
+            // Render cards
+            resultsGrid.innerHTML = results.map(courier => 
+                createCourierCard(courier, courier.calculatedCost === cheapestCost, formData.paymentType)
+            ).join('');
+            
+            // Show results with animation
+            resultsContainer.classList.add('show');
+            
+            // Scroll to results
+            setTimeout(() => {
+                resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // ==========================================
+        // EVENT HANDLERS
+        // ==========================================
+        
+        /**
+         * Handle form submission
+         * @param {Event} e - Form submit event
+         */
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const pickupPincode = document.getElementById('pickup-pincode').value.trim();
+            const deliveryPincode = document.getElementById('delivery-pincode').value.trim();
+            const weight = parseFloat(document.getElementById('weight').value);
+            const paymentType = document.getElementById('payment-type').value;
+            
+            // Validate inputs
+            if (!isValidPincode(pickupPincode)) {
+                alert('Please enter a valid 6-digit pickup pincode');
+                return;
+            }
+            
+            if (!isValidPincode(deliveryPincode)) {
+                alert('Please enter a valid 6-digit delivery pincode');
+                return;
+            }
+            
+            if (isNaN(weight) || weight <= 0 || weight > 50) {
+                alert('Please enter a valid weight between 0.1 and 50 kg');
+                return;
+            }
+            
+            if (!paymentType) {
+                alert('Please select a payment type');
+                return;
+            }
+            
+            // Render results
+            renderResults({
+                pickupPincode,
+                deliveryPincode,
+                weight,
+                paymentType
+            });
+        }
+
+        // ==========================================
+        // SCROLL ANIMATIONS
+        // ==========================================
+        
+        /**
+         * Initialize scroll-triggered animations
+         */
+        function initScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            animatedElements.forEach(el => observer.observe(el));
+        }
+
+        // ==========================================
+        // SMOOTH SCROLLING FOR ANCHOR LINKS
+        // ==========================================
+        
+        /**
+         * Initialize smooth scrolling for all anchor links
+         */
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ==========================================
+        // HEADER SCROLL EFFECT
+        // ==========================================
+        
+        /**
+         * Add shadow to header on scroll
+         */
+        function initHeaderScrollEffect() {
+            const header = document.querySelector('.header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.style.boxShadow = 'var(--shadow-md)';
+                } else {
+                    header.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        
+        /**
+         * Initialize all functionality when DOM is ready
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Attach form submit handler
+            rateForm.addEventListener('submit', handleFormSubmit);
+            
+            // Initialize animations and effects
+            initScrollAnimations();
+            initSmoothScrolling();
+            initHeaderScrollEffect();
+            
+            console.log('ClearCourier landing page initialized successfully! 🚀');
+        });
+    </script>
+</body>
+</html>
